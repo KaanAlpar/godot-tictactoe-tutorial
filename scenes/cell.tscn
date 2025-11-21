@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://citrikvk02nbu"]
+
+[ext_resource type="Script" uid="uid://bem06djvcewjk" path="res://scripts/cell.gd" id="1_nm02e"]
+[ext_resource type="Texture2D" uid="uid://crq262wc6gcmv" path="res://assets/TTT_X.png" id="1_upbjj"]
+[ext_resource type="Texture2D" uid="uid://bmg777ymjehsu" path="res://assets/TTT_O.png" id="3_ds1sf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0s7o3"]
+size = Vector2(100, 100)
+
+[node name="Cell" type="Area2D"]
+script = ExtResource("1_nm02e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(50, 50)
+shape = SubResource("RectangleShape2D_0s7o3")
+
+[node name="X" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+position = Vector2(52, 52)
+scale = Vector2(0.1296875, 0.1296875)
+texture = ExtResource("1_upbjj")
+
+[node name="O" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+position = Vector2(49, 52)
+scale = Vector2(0.1296875, 0.1296875)
+texture = ExtResource("3_ds1sf")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
